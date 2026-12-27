@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fares.alllinkes</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
+  body { background:#030705; color:#eafff2; min-height:100vh; overflow-x:hidden; }
+  .particles { position:fixed; inset:0; pointer-events:none; background:
+    radial-gradient(circle at 20% 20%, rgba(0,255,140,.14), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0,255,140,.10), transparent 40%); }
+  /* intro splash */
+  #intro { position:fixed; inset:0; z-index:50; cursor:pointer; overflow:hidden;
+    transition: transform 1s cubic-bezier(.7,0,.2,1), opacity 1s; }
+  #intro img { width:100%; height:100%; object-fit:cover; animation: zoom 2.6s ease-out forwards; }
+  #intro .welcome { position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:flex-end; padding-bottom:12vh; text-align:center;
+    background:linear-gradient(transparent 40%, rgba(0,0,0,.75)); animation: fadeUp 1.2s .3s both; }
+  #intro h1 { font-size:clamp(22px,6vw,40px); text-shadow:0 0 24px rgba(0,255,140,.8); }
+  #intro .line { width:120px; height:3px; background:#00ff8c; border-radius:2px; margin-top:14px;
+    box-shadow:0 0 16px #00ff8c; animation: grow 1.4s .6s both; }
+  #intro.hide { transform:translateY(-100%); opacity:.4; pointer-events:none; }
+  @keyframes zoom { from{transform:scale(1.18)} to{transform:scale(1)} }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none} }
+  @keyframes grow { from{width:0} to{width:120px} }
+  main { position:relative; max-width:520px; margin:0 auto; padding:48px 20px 32px; text-align:center;
+    animation: fadeUp 1s .2s both; }
+  .avatar { width:150px; height:150px; border-radius:50%; object-fit:cover; object-position:center 30%;
+    border:3px solid #00ff8c; box-shadow:0 0 34px rgba(0,255,140,.55), 0 0 90px rgba(0,255,140,.25); }
+  h2 { margin-top:18px; font-size:28px; letter-spacing:.5px; }
+  .tagline { color:#9fe8c3; margin-top:6px; font-size:15px; }
+  .links { margin-top:34px; display:flex; flex-direction:column; gap:14px; }
+  .link-card { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:18px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(0,255,140,.35); color:#eafff2;
+    text-decoration:none; backdrop-filter:blur(10px); transition:.25s; text-align:right; }
+  .link-card:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,255,140,.25);
+    border-color:#00ff8c; }
+  .empty { color:#7fb99a; padding:26px; border:1px dashed rgba(0,255,140,.35); border-radius:18px; }
+  footer { margin-top:48px; color:#6fae8c; font-size:13px; letter-spacing:1px; }
+  footer b { color:#00ff8c; }
+</style>
+</head>
+<body>
+<div class="particles"></div>
+
+<div id="intro" title="اضغط للتخطي">
+  <img src="intro.jpg" alt="Fares">
+  <div class="welcome">
+    <h1>welcome in fares's accounts</h1>
+    <div class="line"></div>
+  </div>
+</div>
+
+<main>
+  <img class="avatar" src="photo.jpg" alt="Fares">
+  <h2>fares.alllinkes</h2>
+  <p class="tagline">كل روابطي في مكان واحد</p>
+
+  <div class="links" id="links">
+    <div class="empty">الروابط جاية قريب 🌿</div>
+  </div>
+
+  <footer>Developed By <b>VEREDIX</b></footer>
+</main>
+
+<script>
+  const intro = document.getElementById('intro');
+  const hide = () => intro.classList.add('hide');
+  intro.addEventListener('click', hide);
+  setTimeout(hide, 2800);
+</script>
+</body>
+</html>
