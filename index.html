@@ -1,89 +1,79 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fares.alllinkes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-  body { background:#030705; color:#eafff2; min-height:100vh; overflow-x:hidden; }
-  .particles { position:fixed; inset:0; pointer-events:none; background:
-    radial-gradient(circle at 20% 20%, rgba(0,255,140,.14), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(0,255,140,.10), transparent 40%); }
-  /* intro splash */
-  #intro { position:fixed; inset:0; z-index:50; cursor:pointer; overflow:hidden;
-    transition: transform 1s cubic-bezier(.7,0,.2,1), opacity 1s; }
-  #intro img { width:100%; height:100%; object-fit:cover; animation: zoom 2.6s ease-out forwards; }
-  #intro .welcome { position:absolute; inset:0; display:flex; flex-direction:column;
-    align-items:center; justify-content:flex-end; padding-bottom:12vh; text-align:center;
-    background:linear-gradient(transparent 40%, rgba(0,0,0,.75)); animation: fadeUp 1.2s .3s both; }
-  #intro h1 { font-size:clamp(22px,6vw,40px); text-shadow:0 0 24px rgba(0,255,140,.8); }
-  #intro .line { width:120px; height:3px; background:#00ff8c; border-radius:2px; margin-top:14px;
-    box-shadow:0 0 16px #00ff8c; animation: grow 1.4s .6s both; }
-  #intro.hide { transform:translateY(-100%); opacity:.4; pointer-events:none; }
-  @keyframes zoom { from{transform:scale(1.18)} to{transform:scale(1)} }
-  @keyframes fadeUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none} }
-  @keyframes grow { from{width:0} to{width:120px} }
-  main { position:relative; max-width:520px; margin:0 auto; padding:48px 20px 32px; text-align:center;
-    animation: fadeUp 1s .2s both; }
-  .avatar { width:150px; height:150px; border-radius:50%; object-fit:cover; object-position:center 30%;
-    border:3px solid rgba(255,255,255,.5); outline:2px solid rgba(0,255,140,.7); box-shadow:0 0 34px rgba(0,255,140,.55), 0 0 90px rgba(0,255,140,.25); }
-  h2 { margin-top:18px; font-size:28px; letter-spacing:.5px; }
-  .tagline { color:#9fe8c3; margin-top:6px; font-size:15px; }
-  .links { margin-top:34px; display:flex; flex-direction:column; gap:14px; }
-  .link-card { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:18px;
-    background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 34px rgba(0,0,0,.45); color:#eafff2;
-    text-decoration:none; backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); transition:.25s; text-align:right; }
-  .link-card:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,255,140,.25);
-    border-color:#00ff8c; }
-  .empty { color:#7fb99a; padding:26px; border:1px dashed rgba(0,255,140,.35); border-radius:18px; }
-  footer { margin-top:48px; color:#6fae8c; font-size:13px; letter-spacing:1px; }
-  footer b { color:#00ff8c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Scheherazade New','Amiri Quran',serif; background:#020604; color:#eafff3; min-height:100vh; overflow-x:hidden; }
+  .bg { position:fixed; inset:0; background:url('intro.jpg') center/cover; filter:blur(28px) brightness(.45); transform:scale(1.15); z-index:-2; }
+  .aurora { position:fixed; inset:-20%; background:radial-gradient(circle at 20% 20%, rgba(0,255,140,.28), transparent 40%), radial-gradient(circle at 85% 30%, rgba(0,200,255,.16), transparent 42%), radial-gradient(circle at 50% 90%, rgba(0,255,140,.18), transparent 45%); filter:blur(30px); animation:drift 14s ease-in-out infinite alternate; z-index:-1; }
+  @keyframes drift { from{transform:translate(-2%,-1%) rotate(0deg)} to{transform:translate(2%,2%) rotate(4deg)} }
+  #splash { position:fixed; inset:0; z-index:50; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; animation:splashOut .9s ease 2.6s forwards; cursor:pointer; }
+  #splash img { width:min(88vw,520px); border-radius:28px; animation:zoomIn 2.4s ease both; box-shadow:0 0 80px rgba(0,255,140,.45); }
+  #splash h1 { font-size:clamp(28px,7vw,46px); direction:ltr; animation:fadeUp 1.2s ease .5s both; }
+  @keyframes zoomIn { from{transform:scale(.82);opacity:0} to{transform:scale(1.04);opacity:1} }
+  @keyframes fadeUp { from{transform:translateY(24px);opacity:0} to{transform:none;opacity:1} }
+  @keyframes splashOut { to{transform:translateY(-100%);opacity:0;visibility:hidden} }
+  main { max-width:560px; margin:0 auto; padding:42px 18px 30px; text-align:center; }
+  .hero { background:linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.28); border-radius:34px; padding:34px 20px 26px; backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 24px 60px rgba(0,0,0,.55); animation:fadeUp .9s ease 2.9s both; }
+  .avatar { width:170px; height:170px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.55); outline:3px solid rgba(0,255,140,.75); box-shadow:0 0 55px rgba(0,255,140,.55); animation:floaty 4.5s ease-in-out infinite; }
+  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  .name { font-family:'Amiri Quran','Scheherazade New',serif; font-size:clamp(58px,15vw,88px); font-weight:700; line-height:1.25; background:linear-gradient(90deg,#00ff8c,#baffd9,#00d4ff,#00ff8c); background-size:250% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s linear infinite; filter:drop-shadow(0 0 18px rgba(0,255,140,.45)); }
+  @keyframes shine { to{background-position:250% center} }
+  .handle { direction:ltr; font-size:24px; letter-spacing:1px; color:#c9ffe0; animation:fadeUp 1s ease 3.2s both; }
+  .welcome { direction:ltr; font-size:clamp(26px,6vw,36px); margin-top:8px; }
+  .tag { font-size:27px; color:#a9f5c9; }
+  h2.section { font-size:38px; margin:34px 0 16px; animation:fadeUp .9s ease 3.3s both; }
+  .links { display:flex; flex-direction:column; gap:16px; }
+  .link-card { display:flex; align-items:center; gap:16px; text-decoration:none; color:#eafff3; text-align:right; padding:18px 20px; border-radius:24px; background:linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.3); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 14px 36px rgba(0,0,0,.5); transition:transform .25s ease, box-shadow .25s ease; animation:fadeUp .8s ease both; }
+  .link-card:hover { transform:translateY(-4px) scale(1.015); box-shadow:0 0 34px rgba(0,255,140,.4), inset 0 1px 0 rgba(255,255,255,.5); }
+  .link-card:nth-child(1){animation-delay:3.4s}.link-card:nth-child(2){animation-delay:3.55s}.link-card:nth-child(3){animation-delay:3.7s}.link-card:nth-child(4){animation-delay:3.85s}
+  .icon { width:58px; height:58px; flex:0 0 58px; border-radius:18px; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 22px rgba(0,0,0,.45); }
+  .icon svg { width:32px; height:32px; fill:#fff; }
+  .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)} .gh{background:linear-gradient(145deg,#3a3f4a,#0d1117)} .th{background:linear-gradient(145deg,#2b2b2b,#000)} .wa{background:linear-gradient(145deg,#25d366,#128c7e)}
+  .link-card b { font-size:30px; line-height:1.1; }
+  .link-card small { font-size:21px; color:#9fe8c3; direction:ltr; display:inline-block; }
+  footer { margin-top:38px; font-size:20px; color:#8fd8ae; direction:ltr; letter-spacing:1px; }
 </style>
 </head>
 <body>
-<div class="particles"></div>
-
-<div id="intro" title="اضغط للتخطي">
+<div class="bg"></div><div class="aurora"></div>
+<div id="splash" onclick="this.style.display='none'">
   <img src="intro.jpg" alt="Fares">
-  <div class="welcome">
-    <h1>welcome in fares's accounts</h1>
-    <div class="line"></div>
-  </div>
+  <h1>welcome in fares's accounts</h1>
 </div>
-
 <main>
-  <img class="avatar" src="photo.jpg" alt="Fares">
-  <h2>fares.alllinkes</h2>
-  <p class="tagline">كل روابطي في مكان واحد</p>
-
-  <div class="links" id="links">
+  <section class="hero">
+    <img class="avatar" src="photo.jpg" alt="Fares">
+    <div class="name">فارس</div>
+    <div class="handle">fares.alllinkes</div>
+    <div class="welcome">welcome in fares's accounts</div>
+    <p class="tag">كل روابطي في مكان واحد</p>
+  </section>
+  <h2 class="section">كل حساباتي</h2>
+  <div class="links">
     <a class="link-card" href="https://www.instagram.com/fares_ramy_2010" target="_blank" rel="noopener">
-      <span style="font-size:24px">📸</span>
-      <span><b>Instagram</b><br><small style="color:#9fe8c3">@fares_ramy_2010</small></span>
+      <span class="icon ig"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>
+      <span><b>Instagram</b><br><small>@fares_ramy_2010</small></span>
     </a>
     <a class="link-card" href="https://github.com/VEREDIX-ux" target="_blank" rel="noopener">
-      <span style="font-size:24px">🐙</span>
-      <span><b>GitHub</b><br><small style="color:#9fe8c3">VEREDIX-ux</small></span>
+      <span class="icon gh"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 1.3.8.3 1.6 0 1.1-.1 2.2 0 1.6 0 1.1 0 .4.3.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></span>
+      <span><b>GitHub</b><br><small>VEREDIX-ux</small></span>
     </a>
     <a class="link-card" href="https://www.threads.net/@fares_ramy_2010" target="_blank" rel="noopener">
-      <span style="font-size:24px">@</span>
-      <span><b>Threads</b><br><small style="color:#9fe8c3">@fares_ramy_2010</small></span>
+      <span class="icon th"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.9 13.5c-.7 1.6-2 2.4-3.7 2.4-2.5 0-4.2-1.7-4.2-4.4 0-3 1.9-5 4.6-5 1.5 0 2.7.7 3.4 1.9l-1.7 1c-.4-.8-1-1.2-1.8-1.2-1.5 0-2.5 1.3-2.5 3.3 0 1.7.9 2.8 2.3 2.8.9 0 1.5-.4 1.9-1.2l1.7.4zM18.6 9.1c-.3-2.4-1.9-4-4.3-4.4V2.9c3.4.4 5.8 2.7 6.2 6.2h-1.9z"/></svg></span>
+      <span><b>Threads</b><br><small>@fares_ramy_2010</small></span>
     </a>
     <a class="link-card" href="https://wa.me/201508370536" target="_blank" rel="noopener">
-      <span style="font-size:24px">💬</span>
-      <span><b>WhatsApp</b><br><small style="color:#9fe8c3">@VEREDIX_S</small></span>
+      <span class="icon wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+      <span><b>WhatsApp</b><br><small>@VEREDIX_S</small></span>
     </a>
   </div>
-
-  <footer>Developed By <b>VEREDIX</b></footer>
+  <footer>Developed By VEREDIX</footer>
 </main>
-
-<script>
-  const intro = document.getElementById('intro');
-  const hide = () => intro.classList.add('hide');
-  intro.addEventListener('click', hide);
-  setTimeout(hide, 2800);
-</script>
 </body>
 </html>
