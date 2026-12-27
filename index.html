@@ -27,13 +27,13 @@
   main { position:relative; max-width:520px; margin:0 auto; padding:48px 20px 32px; text-align:center;
     animation: fadeUp 1s .2s both; }
   .avatar { width:150px; height:150px; border-radius:50%; object-fit:cover; object-position:center 30%;
-    border:3px solid #00ff8c; box-shadow:0 0 34px rgba(0,255,140,.55), 0 0 90px rgba(0,255,140,.25); }
+    border:3px solid rgba(255,255,255,.5); outline:2px solid rgba(0,255,140,.7); box-shadow:0 0 34px rgba(0,255,140,.55), 0 0 90px rgba(0,255,140,.25); }
   h2 { margin-top:18px; font-size:28px; letter-spacing:.5px; }
   .tagline { color:#9fe8c3; margin-top:6px; font-size:15px; }
   .links { margin-top:34px; display:flex; flex-direction:column; gap:14px; }
   .link-card { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:18px;
-    background:rgba(255,255,255,.05); border:1px solid rgba(0,255,140,.35); color:#eafff2;
-    text-decoration:none; backdrop-filter:blur(10px); transition:.25s; text-align:right; }
+    background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 34px rgba(0,0,0,.45); color:#eafff2;
+    text-decoration:none; backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); transition:.25s; text-align:right; }
   .link-card:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,255,140,.25);
     border-color:#00ff8c; }
   .empty { color:#7fb99a; padding:26px; border:1px dashed rgba(0,255,140,.35); border-radius:18px; }
@@ -69,6 +69,10 @@
     <a class="link-card" href="https://www.threads.net/@fares_ramy_2010" target="_blank" rel="noopener">
       <span style="font-size:24px">@</span>
       <span><b>Threads</b><br><small style="color:#9fe8c3">@fares_ramy_2010</small></span>
+    </a>
+    <a class="link-card" href="https://wa.me/201508370536" target="_blank" rel="noopener">
+      <span style="font-size:24px">💬</span>
+      <span><b>WhatsApp</b><br><small style="color:#9fe8c3">@VEREDIX_S</small></span>
     </a>
   </div>
 
