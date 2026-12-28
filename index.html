@@ -110,6 +110,11 @@
   .work-btns { display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
   .work-btns a, .share-btn { text-decoration:none; cursor:pointer; padding:14px 30px; border-radius:999px; font-family:inherit; font-size:20px; color:#fff; border:1px solid rgba(255,255,255,.3); background:linear-gradient(135deg, rgba(0,255,140,.4), rgba(0,255,140,.12)); box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
   .share-btn { margin-top:22px; background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); }
+
+  .langs span { padding:16px 26px; font-size:clamp(19px,5.4vw,26px); display:inline-flex; align-items:center; gap:10px; }
+  .langs i { font-style:normal; font-weight:700; width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:15px; color:#000; background:#7dffb8; }
+  .work { margin-top:10px; }
+  .bottom-nav button { font-size:20px; }
 </style>
 </head>
 <body>
@@ -220,16 +225,18 @@
     </div>
   </section>
   
+  <section id="workTab" style="display:none">
   <section class="work" dir="rtl">
-    <h2>اشتغل معايا</h2>
+    <h2 dir="ltr">Work with us</h2>
     <p>خلّي شغلك يتشاف صح — مواقع سريعة وشكلها يشد، من أول الفكرة لحد ما تطلع للناس.</p>
-    <div class="langs"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Full Stack</span><span>Video Editing</span><span>Graphic Design</span><span>AI</span></div>
+    <div class="langs"><span><i style="background:#e34f26;color:#fff">H</i>HTML</span><span><i style="background:#1572b6;color:#fff">C</i>CSS</span><span><i style="background:#f7df1e">JS</i>JavaScript</span><span><i style="background:#3178c6;color:#fff">TS</i>TypeScript</span><span><i style="background:#61dafb">⚛</i>React</span><span><i style="background:#3776ab;color:#fff">Py</i>Python</span><span><i style="background:#a8b9cc">C</i>C</span><span><i style="background:#00599c;color:#fff">C+</i>C++</span><span><i style="background:#68217a;color:#fff">C#</i>C#</span><span><i style="background:#777bb4;color:#fff">php</i>PHP</span><span><i style="background:#7dffb8">FS</i>Full Stack</span><span><i style="background:#ff6719;color:#fff">▶</i>Video Editing</span><span><i style="background:#ee2a7b;color:#fff">✦</i>Graphic Design</span><span><i style="background:#00c853;color:#fff">AI</i>AI</span></div>
     <div class="work-btns">
       <a href="https://wa.me/201508370536" target="_blank" rel="noopener">واتساب</a>
       <a href="mailto:faresyahya2010@gmail.com">إيميل</a>
     </div>
   </section>
   <button class="share-btn" onclick="shareSite()">شارك الموقع</button>
+  </section>
 <footer>Developed By VEREDIX</footer>
 </main>
 
@@ -241,6 +248,7 @@
 <nav class="bottom-nav">
   <button id="navAccounts" class="active" onclick="showTab('accounts')">Accounts</button>
   <button id="navInterests" onclick="showTab('interests')">About Me</button>
+  <button id="navWork" onclick="showTab('work')">Work with us</button>
 </nav>
 <script>
 
@@ -257,9 +265,11 @@ function showTab(tab){
   var acc = tab==='accounts';
   document.getElementById('accounts').style.display = acc ? '' : 'none';
   document.getElementById('accountsTitle').style.display = acc ? '' : 'none';
-  document.getElementById('interests').style.display = acc ? 'none' : '';
+  document.getElementById('interests').style.display = tab==='interests' ? '' : 'none';
+  document.getElementById('workTab').style.display = tab==='work' ? '' : 'none';
   document.getElementById('navAccounts').classList.toggle('active', acc);
-  document.getElementById('navInterests').classList.toggle('active', !acc);
+  document.getElementById('navInterests').classList.toggle('active', tab==='interests');
+  document.getElementById('navWork').classList.toggle('active', tab==='work');
   window.scrollTo({top:0, behavior:'smooth'});
 }
 </script>
