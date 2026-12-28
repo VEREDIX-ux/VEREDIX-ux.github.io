@@ -68,6 +68,18 @@
   .scroll-btns button { width:56px; height:56px; border-radius:50%; border:1px solid rgba(255,255,255,.35); cursor:pointer; color:#c9ffe0; background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 30px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; transition:transform .25s ease, box-shadow .25s ease; }
   .scroll-btns button:hover { transform:translateY(-3px); box-shadow:0 0 26px rgba(0,255,140,.45), inset 0 1px 0 rgba(255,255,255,.5); }
   .scroll-btns svg { width:26px; height:26px; fill:none; stroke:#7dffb8; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* fit fix: cards 5% smaller, text stays inside */
+  main { max-width:590px; }
+  .link-card { padding:22px 20px; gap:16px; min-height:0; }
+  .icon { width:84px; height:84px; flex:0 0 84px; }
+  .icon svg { width:46px; height:46px; }
+  .link-card b { font-size:clamp(30px,8.5vw,44px); }
+  .link-card small { font-size:clamp(15px,4.6vw,22px); }
+  .interest-card { padding:26px 20px 22px; }
+  .interest-card .emoji { width:80px; height:80px; font-size:38px; }
+  .interest-card b { max-width:calc(100% - 104px); font-size:clamp(30px,8vw,44px); }
+  .pill { font-size:clamp(22px,6vw,32px); padding:16px 24px; margin-top:12px; }
 </style>
 </head>
 <body>
