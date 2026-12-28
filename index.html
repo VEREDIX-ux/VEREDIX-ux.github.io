@@ -115,6 +115,9 @@
   .langs i { font-style:normal; font-weight:700; width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:15px; color:#000; background:#7dffb8; }
   .work { margin-top:10px; }
   .bottom-nav button { font-size:20px; }
+
+  .share-top { position:fixed; top:14px; right:14px; z-index:70; width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.35); cursor:pointer; color:#c9ffe0; background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 30px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; }
+  .share-top svg { width:26px; height:26px; fill:none; stroke:#7dffb8; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 </head>
 <body>
@@ -123,11 +126,13 @@
   <img src="intro.jpg" alt="Fares">
   <h1>welcome in fares's accounts</h1>
 </div>
+<button class="share-top" aria-label="Share" onclick="shareSite()"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></button>
 <main>
   <section class="hero">
     <img class="avatar" src="photo.jpg" alt="Fares">
     <div class="name">Fares</div>
     <div class="handle">fares all linkes</div>
+    <div class="tag" dir="ltr">Full Stack Programmer</div>
     <div class="welcome">welcome in fares's accounts</div>
     <p class="tag">كل روابطي في مكان واحد</p>
   </section>
@@ -231,8 +236,8 @@
     <p>خلّي شغلك يتشاف صح — مواقع سريعة وشكلها يشد، من أول الفكرة لحد ما تطلع للناس.</p>
     <div class="langs"><span><i style="background:#e34f26;color:#fff">H</i>HTML</span><span><i style="background:#1572b6;color:#fff">C</i>CSS</span><span><i style="background:#f7df1e">JS</i>JavaScript</span><span><i style="background:#3178c6;color:#fff">TS</i>TypeScript</span><span><i style="background:#61dafb">⚛</i>React</span><span><i style="background:#3776ab;color:#fff">Py</i>Python</span><span><i style="background:#a8b9cc">C</i>C</span><span><i style="background:#00599c;color:#fff">C+</i>C++</span><span><i style="background:#68217a;color:#fff">C#</i>C#</span><span><i style="background:#777bb4;color:#fff">php</i>PHP</span><span><i style="background:#7dffb8">FS</i>Full Stack</span><span><i style="background:#ff6719;color:#fff">▶</i>Video Editing</span><span><i style="background:#ee2a7b;color:#fff">✦</i>Graphic Design</span><span><i style="background:#00c853;color:#fff">AI</i>AI</span></div>
     <div class="work-btns">
-      <a href="https://wa.me/201508370536" target="_blank" rel="noopener">واتساب</a>
-      <a href="mailto:faresyahya2010@gmail.com">إيميل</a>
+      <a href="https://wa.me/201508370536" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:faresyahya2010@gmail.com">Email</a>
     </div>
   </section>
   <button class="share-btn" onclick="shareSite()">شارك الموقع</button>
