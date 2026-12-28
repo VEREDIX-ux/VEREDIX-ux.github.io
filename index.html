@@ -448,10 +448,8 @@
 <div class="share-dock">
 <button type="button" class="share-arrow" aria-label="شارك الموقع" title="شارك الموقع" onclick="shareSite(this)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 17.4 8h-3.5v7.2h-3.8V8H6.6Z" fill="currentColor" stroke-width="1.6"/><path d="M4.8 13.2v6A1.8 1.8 0 0 0 6.6 21h10.8a1.8 1.8 0 0 0 1.8-1.8v-6"/></svg></button>
 <button type="button" class="qr-btn" aria-label="اعرض كود QR" title="QR" onclick="toggleQr(true)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button>
-<button type="button" class="qr-btn" id="music-btn" aria-label="اكتم الموسيقى" title="اكتم الموسيقى" onclick="toggleMusic()"></button>
 <button type="button" class="qr-btn" id="theme-btn" aria-label="الوضع الفاتح" title="الوضع الفاتح" onclick="toggleTheme()"></button>
 </div>
-<iframe id="bg-music" src="https://www.youtube.com/embed/1e9B31FLT-s?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=1e9B31FLT-s&controls=0&rel=0&playsinline=1" title="Background music — Ludovico Einaudi, Experience" aria-hidden="true" tabindex="-1" allow="autoplay; encrypted-media" onload="ytListen(this);startBgMusic();[600,1600,3200].forEach(function(d){setTimeout(startBgMusic,d);});" style="position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0"></iframe>
 <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-label="كود QR للموقع" onclick="if(event.target===this)toggleQr(false)">
   <div class="qr-card">
     <button type="button" class="qr-close" aria-label="اقفل" onclick="toggleQr(false)">✕</button>
@@ -823,17 +821,8 @@ function saveContact() {
   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   showToast('نزّلت جهة الاتصال، افتحها واحفظها عندك');
 }
-/* Background music: Ludovico Einaudi — Experience, hidden looping player.
-   It starts the moment the page opens (autoplay muted, then unmuted right
-   away; if the browser blocks sound before the first tap, it keeps playing
-   silently and the sound comes on with that first tap). The speaker button
-   under QR mutes it for this visit. A playing Favorite Music song pauses
-   the background and other songs. */
-var VOL_ON_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
-var VOL_OFF_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-var musicOn = true;
-var interacted = false;
-var unmuteBlocked = false;
+/* Favorite Music: one song at a time — starting a song pauses any
+   other song that is playing. */
 var playingSong = null;
 function ytCommand(frame, func, args) {
   if (frame && frame.contentWindow) {
@@ -845,71 +834,21 @@ function ytListen(frame) {
     frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'fares-player' }), '*');
   }
 }
-function startBgMusic() {
-  if (!musicOn || playingSong) return;
-  var frame = document.getElementById('bg-music');
-  ytListen(frame);
-  if (!unmuteBlocked) ytCommand(frame, 'unMute');
-  ytCommand(frame, 'setVolume', [40]);
-  ytCommand(frame, 'playVideo');
-}
-function pauseBgMusic() {
-  ytCommand(document.getElementById('bg-music'), 'pauseVideo');
-}
-function paintMusicBtn() {
-  var btn = document.getElementById('music-btn');
-  btn.innerHTML = musicOn ? VOL_ON_SVG : VOL_OFF_SVG;
-  btn.setAttribute('aria-label', musicOn ? 'اكتم الموسيقى' : 'شغّل الموسيقى');
-  btn.title = musicOn ? 'اكتم الموسيقى' : 'شغّل الموسيقى';
-}
-function toggleMusic() {
-  musicOn = !musicOn;
-  interacted = true;
-  if (musicOn) { unmuteBlocked = false; startBgMusic(); } else pauseBgMusic();
-  paintMusicBtn();
-}
-paintMusicBtn();
-/* Start right away on entry, retrying while the hidden player loads. */
-startBgMusic();
-[400, 1200, 2500, 5000].forEach(function (delay) { setTimeout(startBgMusic, delay); });
-function firstInteraction() {
-  interacted = true;
-  unmuteBlocked = false;
-  startBgMusic();
-  [600, 1600, 3200].forEach(function (delay) { setTimeout(startBgMusic, delay); });
-}
-window.addEventListener('pointerdown', firstInteraction, { once: true });
-window.addEventListener('keydown', firstInteraction, { once: true });
 window.addEventListener('message', function (event) {
   var data;
   try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch (e) { return; }
   if (!data || (data.event !== 'infoDelivery' && data.event !== 'onStateChange')) return;
   var state = typeof data.info === 'number' ? data.info : data.info && data.info.playerState;
   if (state === undefined || state === null) return;
-  var bgFrame = document.getElementById('bg-music');
-  if (bgFrame && bgFrame.contentWindow === event.source) {
-    /* Unmuting before any tap got the player paused by the browser:
-       keep it playing silently until the first tap brings the sound. */
-    if (state === 2 && musicOn && !playingSong && !interacted && !unmuteBlocked) {
-      unmuteBlocked = true;
-      ytCommand(bgFrame, 'mute');
-      ytCommand(bgFrame, 'playVideo');
-    } else if (state === 0 && musicOn && !playingSong) {
-      startBgMusic();
-    }
-    return;
-  }
   var frames = Array.prototype.slice.call(document.querySelectorAll('iframe[data-song-player]'));
   var source = null;
   frames.forEach(function (frame) { if (frame.contentWindow === event.source) source = frame; });
   if (!source) return;
   if (state === 1) {
     playingSong = event.source;
-    pauseBgMusic();
     frames.forEach(function (frame) { if (frame !== source) ytCommand(frame, 'pauseVideo'); });
   } else if ((state === 2 || state === 0) && playingSong === event.source) {
     playingSong = null;
-    startBgMusic();
   }
 });
 </script>
