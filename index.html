@@ -48,6 +48,26 @@
   .interest-card b { display:block; font-size:25px; direction:ltr; }
   .interest-card small { font-size:19px; color:#9fe8c3; }
   main { padding-bottom:110px; } footer { margin-bottom:8px; }
+
+  /* Muse-style big layout */
+  main { max-width:620px; padding-left:14px; padding-right:14px; }
+  .link-card { padding:26px 24px; gap:20px; min-height:150px; }
+  .icon { width:96px; height:96px; flex:0 0 96px; }
+  .icon svg { width:52px; height:52px; }
+  .link-card b { font-family:Georgia,'Times New Roman',serif; font-size:clamp(38px,10vw,52px); }
+  .link-card small { font-size:clamp(19px,5.6vw,27px); margin-top:8px; }
+  .interest-card { border-radius:52px; padding:30px 22px 26px; text-align:left; direction:ltr; }
+  .interest-card .emoji { display:inline-flex; align-items:center; justify-content:center; width:92px; height:92px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.04); font-size:44px; vertical-align:middle; margin-right:14px; }
+  .interest-card b { display:inline-block; vertical-align:middle; max-width:calc(100% - 120px); font-family:Georgia,'Times New Roman',serif; font-size:clamp(36px,9.5vw,52px); line-height:1.15; }
+  .interest-card small { margin-top:24px; }
+  .pill { display:block; direction:ltr; text-align:left; font-family:Georgia,'Times New Roman',serif; font-size:clamp(26px,7vw,38px); color:#eafff3; padding:20px 28px; margin-top:14px; border-radius:999px; background:linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); border:1px solid rgba(255,255,255,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.35); overflow-wrap:anywhere; }
+  .pill:lang(ar) { text-align:right; }
+  .bottom-nav button { font-size:24px; padding:14px 10px; font-family:Georgia,serif; }
+  footer { font-size:26px; font-family:Georgia,serif; }
+  .scroll-btns { position:fixed; left:14px; bottom:96px; z-index:61; display:flex; flex-direction:column; gap:10px; }
+  .scroll-btns button { width:56px; height:56px; border-radius:50%; border:1px solid rgba(255,255,255,.35); cursor:pointer; color:#c9ffe0; background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 30px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; transition:transform .25s ease, box-shadow .25s ease; }
+  .scroll-btns button:hover { transform:translateY(-3px); box-shadow:0 0 26px rgba(0,255,140,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+  .scroll-btns svg { width:26px; height:26px; fill:none; stroke:#7dffb8; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 </head>
 <body>
@@ -159,11 +179,20 @@
   <footer>Developed By VEREDIX</footer>
 </main>
 
+
+<div class="scroll-btns">
+  <button aria-label="Go to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button aria-label="Go to bottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
 <nav class="bottom-nav">
   <button id="navAccounts" class="active" onclick="showTab('accounts')">Accounts</button>
   <button id="navInterests" onclick="showTab('interests')">About Me</button>
 </nav>
 <script>
+
+document.querySelectorAll('.interest-card small').forEach(function(el){
+  el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function(t){ return '<span class="pill">'+t.trim()+'</span>'; }).join('');
+});
 function showTab(tab){
   var acc = tab==='accounts';
   document.getElementById('accounts').style.display = acc ? '' : 'none';
