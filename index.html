@@ -118,6 +118,10 @@
 
   .share-top { position:fixed; top:14px; right:14px; z-index:70; width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.35); cursor:pointer; color:#c9ffe0; background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 30px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; }
   .share-top svg { width:26px; height:26px; fill:none; stroke:#7dffb8; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+  .qr-top { top:78px; }
+  #qrModal { position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.85); backdrop-filter:blur(10px); }
+  #qrModal img { width:min(86vw,420px); border-radius:36px; box-shadow:0 0 60px rgba(0,255,140,.4); }
 </style>
 </head>
 <body>
@@ -127,6 +131,8 @@
   <h1>welcome in fares's accounts</h1>
 </div>
 <button class="share-top" aria-label="Share" onclick="shareSite()"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></button>
+<button class="share-top qr-top" aria-label="QR" onclick="document.getElementById('qrModal').style.display='flex'"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></button>
+<div id="qrModal" onclick="this.style.display='none'"><img src="qr.png" alt="QR"></div>
 <main>
   <section class="hero">
     <img class="avatar" src="photo.jpg" alt="Fares">
