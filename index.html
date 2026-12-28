@@ -39,15 +39,15 @@
   .link-card small { font-size:clamp(15px,4.4vw,21px); color:#9fe8c3; direction:ltr; display:inline-block; max-width:100%; overflow-wrap:anywhere; word-break:break-word; line-height:1.35; } .link-card > span:last-child { min-width:0; flex:1; }
   footer { margin-top:38px; font-size:20px; color:#8fd8ae; direction:ltr; letter-spacing:1px; }
 
-  .bottom-nav { position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:60; display:flex; gap:6px; padding:8px; border-radius:999px; background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(20px) saturate(170%); -webkit-backdrop-filter:blur(20px) saturate(170%); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 18px 44px rgba(0,0,0,.65); }
-  .bottom-nav button { border:0; cursor:pointer; padding:12px 26px; border-radius:999px; background:transparent; color:#dfffee; font-family:inherit; font-size:22px; transition:all .3s ease; }
+  .bottom-nav { position:fixed; left:12px; right:12px; bottom:10px; z-index:60; display:flex; gap:6px; padding:6px; border-radius:999px; background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 14px 36px rgba(0,0,0,.6); }
+  .bottom-nav button { flex:1; border:0; cursor:pointer; padding:9px 10px; border-radius:999px; background:transparent; color:#dfffee; font-family:inherit; font-size:19px; transition:all .3s ease; }
   .bottom-nav button.active { background:linear-gradient(135deg, rgba(0,255,140,.35), rgba(0,255,140,.12)); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 0 24px rgba(0,255,140,.35); }
-  .interest-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .interest-grid { display:flex; flex-direction:column; gap:14px; } .interest-card { width:100%; } .interest-card small { display:block; line-height:1.9; } .interest-card small span { display:block; }
   .interest-card { border-radius:38px; padding:22px 16px; background:linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 14px 36px rgba(0,0,0,.5); }
   .interest-card .emoji { font-size:36px; }
   .interest-card b { display:block; font-size:25px; direction:ltr; }
   .interest-card small { font-size:19px; color:#9fe8c3; }
-  main { padding-bottom:120px; }
+  main { padding-bottom:110px; } footer { margin-bottom:8px; }
 </style>
 </head>
 <body>
@@ -119,14 +119,12 @@
   <section id="interests" style="display:none">
     <h2 class="section" dir="ltr">About Me ✨</h2>
     <div class="interest-grid">
-      <div class="interest-card"><span class="emoji">🎬</span><b>Favorite Movies</b><small>Lucy · The Social Dilemma · The Social Network · Mr. Robot</small></div>
-      <div class="interest-card"><span class="emoji">📚</span><b>Favorite Books</b><small>Atomic Habits · The 7 Habits of Highly Effective Teens · The Psychology of Money · فاتتني صلاة · The Richest Man in Babylon</small></div>
-      <div class="interest-card"><span class="emoji">🎮</span><b>My Favorite Games</b><small>Chess · PUBG Mobile · eFootball</small></div>
-      <div class="interest-card"><span class="emoji">🛠️</span><b>My Skills</b><small>AI Expert · Full Stack Development · Junior Cyber Security · Video Editing · Graphic Design · Translation</small></div>
-      <div class="interest-card"><span class="emoji">🌿</span><b>My Hobbies</b><small>Reading · Poetry · Learning · Programming · Discovering new things · Self-development · Swimming</small></div>
-      <div class="interest-card"><span class="emoji">🎧</span><b>Music I Listen To</b><small>Coming soon…</small></div>
+      <div class="interest-card"><span class="emoji">🎬</span><b>Favorite Movies</b><small>Lucy<br>The Social Dilemma<br>The Social Network<br>Mr. Robot</small></div>
+      <div class="interest-card"><span class="emoji">📚</span><b>Favorite Books</b><small>Atomic Habits<br>The 7 Habits of Highly Effective Teens<br>The Psychology of Money<br>فاتتني صلاة<br>The Richest Man in Babylon</small></div>
+      <div class="interest-card"><span class="emoji">🎮</span><b>My Favorite Games</b><small>Chess<br>PUBG Mobile<br>eFootball</small></div>
+      <div class="interest-card"><span class="emoji">🛠️</span><b>My Skills</b><small>AI Expert<br>Full Stack Development<br>Junior Cyber Security<br>Video Editing<br>Graphic Design<br>Translation</small></div>
+      <div class="interest-card"><span class="emoji">🌿</span><b>My Hobbies</b><small>Reading<br>Poetry<br>Learning<br>Programming<br>Discovering new things<br>Self-development<br>Swimming</small></div>
       <div class="interest-card"><span class="emoji">⚽</span><b>Favorite Sport</b><small>Swimming 🏊</small></div>
-      <div class="interest-card"><span class="emoji">❤️</span><b>Things I Love</b><small>Coming soon…</small></div>
     </div>
     <h2 dir="ltr" style="text-align:left; font-size:38px; margin:34px 0 16px; border-bottom:3px solid #fff; display:inline-block; padding-bottom:6px">Favorite Music</h2>
     <div class="interest-card" style="text-align:center">
