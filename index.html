@@ -101,6 +101,15 @@
 
   .poem { font-family:'Aref Ruqaa','Scheherazade New',serif; }
   .verse span { font-size:clamp(14px,4vw,20px); line-height:2; }
+
+  .work { margin-top:34px; border-radius:52px; padding:30px 22px 26px; text-align:center; background:linear-gradient(135deg, rgba(0,255,140,.10), rgba(255,255,255,.02)); border:1px solid rgba(0,255,140,.35); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 14px 36px rgba(0,0,0,.5); }
+  .work h2 { font-size:clamp(30px,8vw,44px); }
+  .work p { font-size:clamp(17px,4.8vw,22px); color:#9fe8c3; margin:10px 0 18px; line-height:1.8; }
+  .langs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; direction:ltr; }
+  .langs span { padding:10px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.05); font-family:Georgia,serif; font-size:clamp(15px,4.4vw,20px); }
+  .work-btns { display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
+  .work-btns a, .share-btn { text-decoration:none; cursor:pointer; padding:14px 30px; border-radius:999px; font-family:inherit; font-size:20px; color:#fff; border:1px solid rgba(255,255,255,.3); background:linear-gradient(135deg, rgba(0,255,140,.4), rgba(0,255,140,.12)); box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
+  .share-btn { margin-top:22px; background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); }
 </style>
 </head>
 <body>
@@ -210,7 +219,18 @@
     <div class="interest-card" style="text-align:center">    <div class="poem" dir="rtl"><div class="verse"><span>أنا فارسٌ، إن ضاقَ بالدهرِ صدرُهُ</span><span>تصبّرَ، لا يَشكو، ولا يَتَزَلزَلُ</span></div><div class="verse"><span>ولي همّةٌ فوقَ السحابِ محلُّها</span><span>وعزمٌ كحدِّ الصارمِ المُتوهِّجِ</span></div><div class="verse"><span>أُسامرُ ليلَ العلمِ والكتبُ صُحبتي</span><span>وفي صمتِ قلبي ألفُ سرٍّ مُؤجَّلُ</span></div><div class="verse"><span>فإن جهلَ الناسُ قَدريَ مرّةً</span><span>سيعرفُهُ يومًا زمانٌ يُبدِّلُ</span></div><div class="verse"><span>وأُبغضُ الجهلَ، لا أُصاحبُ أهلَهُ</span><span>ولا أُجالسُ مَن بعقلِهِ يَتَعثَّرُ</span></div><div class="verse"><span>أقرأُ الناسَ، ما تُخفي صدورُهُمُ</span><span>فالصمتُ عنديَ عمّا أعلمُ أستَرُ</span></div><div class="verse"><span>ولي مستقبلٌ باهرٌ لا يُدرَكُ</span><span>مهما سعى نحوَهُ الأقوامُ أو قصَّروا</span></div><div class="verse"><span>عُرفتُ بأخلاقي، فكلُّ مُجالسٍ</span><span>يُجلُّ مقامي، والوقارُ يُؤيِّدُ</span></div><div class="verse"><span>وللتي حملتْني، في الفؤادِ منازلٌ</span><span>أدعو لها سرًّا، ودمعيَ يَشهَدُ</span></div><div class="verse"><span>أنا فارسٌ، إن ساءلَ الدهرُ أهلَهُ</span><span>فكلُّ لسانٍ بالثناءِ يُردِّدُ</span></div></div>
     </div>
   </section>
-  <footer>Developed By VEREDIX</footer>
+  
+  <section class="work" dir="rtl">
+    <h2>اشتغل معايا</h2>
+    <p>خلّي شغلك يتشاف صح — مواقع سريعة وشكلها يشد، من أول الفكرة لحد ما تطلع للناس.</p>
+    <div class="langs"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Full Stack</span><span>Video Editing</span><span>Graphic Design</span><span>AI</span></div>
+    <div class="work-btns">
+      <a href="https://wa.me/201508370536" target="_blank" rel="noopener">واتساب</a>
+      <a href="mailto:faresyahya2010@gmail.com">إيميل</a>
+    </div>
+  </section>
+  <button class="share-btn" onclick="shareSite()">شارك الموقع</button>
+<footer>Developed By VEREDIX</footer>
 </main>
 
 
@@ -227,6 +247,12 @@
 document.querySelectorAll('.interest-card small').forEach(function(el){
   el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function(t){ return '<span class="pill">'+t.trim()+'</span>'; }).join('');
 });
+
+function shareSite(){
+  var url='https://veredix-ux.github.io/';
+  if(navigator.share){ navigator.share({title:'fares.alllinkes', url:url}); }
+  else { navigator.clipboard.writeText(url).then(function(){ alert('اتنسخ اللينك'); }); }
+}
 function showTab(tab){
   var acc = tab==='accounts';
   document.getElementById('accounts').style.display = acc ? '' : 'none';
