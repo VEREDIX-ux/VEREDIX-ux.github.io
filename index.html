@@ -448,8 +448,10 @@
 <div class="share-dock">
 <button type="button" class="share-arrow" aria-label="شارك الموقع" title="شارك الموقع" onclick="shareSite(this)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 17.4 8h-3.5v7.2h-3.8V8H6.6Z" fill="currentColor" stroke-width="1.6"/><path d="M4.8 13.2v6A1.8 1.8 0 0 0 6.6 21h10.8a1.8 1.8 0 0 0 1.8-1.8v-6"/></svg></button>
 <button type="button" class="qr-btn" aria-label="اعرض كود QR" title="QR" onclick="toggleQr(true)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></button>
+<button type="button" class="qr-btn" id="bg-mute-btn" aria-label="اكتم موسيقى الخلفية" aria-pressed="false" title="اكتم موسيقى الخلفية" onclick="toggleBgMusic()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
 <button type="button" class="qr-btn" id="theme-btn" aria-label="الوضع الفاتح" title="الوضع الفاتح" onclick="toggleTheme()"></button>
 </div>
+<audio id="bg-music" src="experience.mp3" loop preload="auto" aria-hidden="true"></audio>
 <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-label="كود QR للموقع" onclick="if(event.target===this)toggleQr(false)">
   <div class="qr-card">
     <button type="button" class="qr-close" aria-label="اقفل" onclick="toggleQr(false)">✕</button>
@@ -834,6 +836,59 @@ function ytListen(frame) {
     frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'fares-player' }), '*');
   }
 }
+/* Background music: Ludovico Einaudi — Experience, the owner's own audio
+   file (no ads). It tries to start the moment the page opens; where the
+   browser blocks sound before the first tap, it starts on that tap.
+   Mute button sits directly under the QR button. A Favorite Music song
+   pauses it, and it resumes when the song pauses or ends. */
+var bgMuted = false;
+var bgResumeAfterSong = false;
+var bgFadeTimer = null;
+var VOLUME_ON_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+var VOLUME_OFF_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+function bgAudio() { return document.getElementById('bg-music'); }
+function paintBgBtn() {
+  var btn = document.getElementById('bg-mute-btn');
+  if (!btn) return;
+  btn.innerHTML = bgMuted ? VOLUME_OFF_SVG : VOLUME_ON_SVG;
+  btn.setAttribute('aria-label', bgMuted ? 'شغّل موسيقى الخلفية' : 'اكتم موسيقى الخلفية');
+  btn.setAttribute('aria-pressed', bgMuted ? 'true' : 'false');
+  btn.title = bgMuted ? 'شغّل موسيقى الخلفية' : 'اكتم موسيقى الخلفية';
+}
+function playBg() {
+  var audio = bgAudio();
+  if (!audio || bgMuted || playingSong) return;
+  audio.volume = 0;
+  var started = audio.play();
+  if (started && started.catch) started.catch(function () {});
+  clearInterval(bgFadeTimer);
+  bgFadeTimer = setInterval(function () {
+    if (audio.paused) { clearInterval(bgFadeTimer); return; }
+    audio.volume = Math.min(0.4, audio.volume + 0.02);
+    if (audio.volume >= 0.4) clearInterval(bgFadeTimer);
+  }, 75);
+}
+function pauseBg() {
+  var audio = bgAudio();
+  if (audio) audio.pause();
+  clearInterval(bgFadeTimer);
+}
+function toggleBgMusic() {
+  bgMuted = !bgMuted;
+  if (bgMuted) { bgResumeAfterSong = false; pauseBg(); }
+  else if (playingSong) { bgResumeAfterSong = true; }
+  else { playBg(); }
+  paintBgBtn();
+}
+paintBgBtn();
+playBg();
+['pointerdown', 'keydown'].forEach(function (evt) {
+  document.addEventListener(evt, function (e) {
+    if (e.target && e.target.closest && e.target.closest('#bg-mute-btn')) return;
+    var audio = bgAudio();
+    if (audio && audio.paused && !bgMuted && !playingSong) playBg();
+  }, { passive: true });
+});
 window.addEventListener('message', function (event) {
   var data;
   try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch (e) { return; }
@@ -847,8 +902,10 @@ window.addEventListener('message', function (event) {
   if (state === 1) {
     playingSong = event.source;
     frames.forEach(function (frame) { if (frame !== source) ytCommand(frame, 'pauseVideo'); });
+    if (!bgMuted) { bgResumeAfterSong = true; pauseBg(); }
   } else if ((state === 2 || state === 0) && playingSong === event.source) {
     playingSong = null;
+    if (bgResumeAfterSong && !bgMuted) { bgResumeAfterSong = false; playBg(); }
   }
 });
 </script>
